@@ -27,8 +27,7 @@ def manage_tickets():
         # Redirect to the tickets page
         return redirect(url_for('tickets.manage_tickets'))
 
-    # Display only unsaved tickets (if needed, you can remove this logic or handle drafts)
-    tickets = Ticket.query.filter_by(saved=False).all()
+    tickets = Ticket.query.order_by(Ticket.created_at.desc()).all()
     return render_template("tickets.html", tickets=tickets)
 
 @tickets_bp.route('/tickets/<int:ticket_id>', methods=['GET', 'PUT', 'DELETE'])
